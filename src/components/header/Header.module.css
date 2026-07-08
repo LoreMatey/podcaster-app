@@ -1,0 +1,10 @@
+.headerContainer {
+  padding: 20px 0 10px;
+  border-bottom: 1px solid #e5e4e7;
+  margin-bottom: 20px;
+}
+
+.headerTitle {
+  color: #2b7bb9;
+  font-size: 1.5rem;
+}

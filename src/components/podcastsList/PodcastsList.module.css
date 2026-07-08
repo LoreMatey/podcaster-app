@@ -1,0 +1,10 @@
+.podcastListContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 40px 26px; 
+  max-width: 100%;
+  min-width: 794px;
+  margin: 0 auto;
+  padding: 40px 0;
+  list-style: none;
+}
