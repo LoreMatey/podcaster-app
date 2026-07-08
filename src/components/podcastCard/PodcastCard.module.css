@@ -1,0 +1,32 @@
+.cardOuterContainer {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  padding-top: 10px;
+}
+
+.cardInnerContainer {
+    height: auto;
+    padding: 16px;
+    box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
+    background-color: #ffffff;
+    margin-top: 40px;
+    padding-top: 84px;
+}
+
+.cardImage {
+  border-radius: 50%;
+  object-fit: cover;
+  width: 110px;  
+  height: 110px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
