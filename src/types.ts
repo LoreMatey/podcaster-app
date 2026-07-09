@@ -4,3 +4,10 @@ export interface PodcastApi {
   'im:artist': { label: string };
   'im:image': Array<{ label: string }>;
 }
+
+export type Podcast = {
+  id: string;
+  title: string;
+  author: string;
+  image: string;
+};
