@@ -12,7 +12,7 @@ const PodcastCard: React.FC<PodcastCardProps> = ({
       <div className={styles.cardInnerContainer}>
         <img className={styles.cardImage} src={imageUrl} alt={title} />
         <h4 className={styles.cardTitle}>{title}</h4>
-        <p>{`Author: ${author}`}</p>
+        <p className={styles.cardParagraph}>{`Author: ${author}`}</p>
       </div>
     </li>
   );

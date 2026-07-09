@@ -26,7 +26,16 @@
 }
 
 .cardTitle {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 8px;
+  text-transform: uppercase;
+  overflow-wrap: break-word; 
+  word-break: break-word;
+}
+
+.cardParagraph {
+  font-size: 0.75rem;  
+  color: #4d4c4c;
+  font-weight: 400;
 }
