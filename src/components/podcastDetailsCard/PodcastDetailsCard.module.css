@@ -1,0 +1,45 @@
+.cardDetailContainer {
+    border: 1px solid #e6e6e6;
+    box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
+    padding: 20px 14px;
+    height: auto;
+    width: 250px;
+    text-align: left;
+}
+
+.cardDetailImage {
+    width: 200px;         
+    height: auto;         
+    max-height: 200px;    
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px;
+}
+
+.separator {
+    border: none;
+    border-top: 1px solid #e6e6e6;
+    margin: 20px 0;
+}
+
+.cardDetailTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000000;
+}
+
+.cardDetailAuthor {
+    font-size: 0.875rem;
+    font-style: italic;
+}
+.cardDetailDescriptionTitle {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #000000;
+}
+
+.cardDetailDescription {
+    font-size: 0.875rem;
+    font-style: italic;
+}
