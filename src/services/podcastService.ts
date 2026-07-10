@@ -17,7 +17,7 @@ export const fetchPodcasts = async () => {
     const podcastsArray = data.feed.entry;
     const mappedPodcasts = podcastsArray.map((podcast: PodcastApi) => ({
       id: podcast.id.attributes['im:id'],
-      title: podcast.title.label,
+      title: podcast['im:name'].label,
       author: podcast['im:artist'].label,
       image: podcast['im:image'][2].label,
     }));
