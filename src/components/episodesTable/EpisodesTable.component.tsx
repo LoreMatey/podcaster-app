@@ -1,4 +1,6 @@
 import type { EpisodesDetailResult } from '../../types';
+import { formatDateToDDMMYY } from '../../utils/date.utils';
+import { formatMillisecondsToMinutesSeconds } from '../../utils/time.utils';
 import styles from './EpisodesTable.module.css';
 
 const EpisodesTable = ({ episodes }: { episodes: EpisodesDetailResult[] }) => {
@@ -16,9 +18,11 @@ const EpisodesTable = ({ episodes }: { episodes: EpisodesDetailResult[] }) => {
           {episodes.map((episode) => (
             <tr key={episode.trackId}>
               <td className={styles.titleCell}>{episode.trackName}</td>
-              <td className={styles.textMuted}>{episode.releaseDate}</td>
               <td className={styles.textMuted}>
-                {Math.floor(episode.trackTimeMillis / 60000)} min
+                {formatDateToDDMMYY(episode.releaseDate)}
+              </td>
+              <td className={styles.textMuted}>
+                {formatMillisecondsToMinutesSeconds(episode.trackTimeMillis)}
               </td>
             </tr>
           ))}
