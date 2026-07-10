@@ -21,3 +21,17 @@ export const mapPodcastDetail = (
     description: podcastInfo.description || 'No description available.',
   };
 };
+
+export const mapEpisodesList = (
+  podcastDetailResponse: PodcastDetailApiResponse
+) => {
+  const episodes = podcastDetailResponse.results.slice(1);
+  if (!episodes) return [];
+
+  return episodes.map((episode) => ({
+    trackId: episode.trackId || 0,
+    trackName: episode.trackName || 'Unknown Episode',
+    releaseDate: episode.releaseDate || 'Unknown Date',
+    trackTimeMillis: episode.trackTimeMillis || 0,
+  }));
+};

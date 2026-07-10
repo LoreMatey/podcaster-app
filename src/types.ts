@@ -21,7 +21,21 @@ export interface PodcastDetailResult {
   description?: string;
 }
 
+export interface EpisodesDetailResult {
+  trackId: number;
+  trackName: string;
+  releaseDate: string;
+  trackTimeMillis: number;
+}
+
+export interface PodcastLookupResult extends PodcastDetailResult {
+  trackId?: number;
+  trackName?: string;
+  releaseDate?: string;
+  trackTimeMillis?: number;
+}
+
 export interface PodcastDetailApiResponse {
   resultCount: number;
-  results: PodcastDetailResult[];
+  results: PodcastLookupResult[];
 }

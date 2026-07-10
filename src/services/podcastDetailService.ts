@@ -5,7 +5,7 @@ export const fetchPodcastDetail = async (
 ): Promise<PodcastDetailApiResponse | undefined> => {
   const PODCAST_DETAIL_URL = `https://itunes.apple.com/lookup?id=${podcastId}&media=podcast&entity=podcastEpisode&limit=20`;
 
-  //   Se ha optado por usar corsproxy.io en lugar de api.allorigins.win ya que este último devolvía constantemente un 408 y no pintaba la descripción del podcast. No obstante, dejo comentado el código de api.allorigins.win por si en un futuro se quiere volver a usar:
+  // Se ha optado por usar corsproxy.io en lugar de api.allorigins.win ya que este último devolvía constantemente un 408 y no pintaba la descripción del podcast. No obstante, dejo comentado el código de api.allorigins.win por si en un futuro se quiere volver a usar:
 
   // const proxyResponse = await fetch(
   //   `https://api.allorigins.win/get?url=${encodeURIComponent(descriptionUrl)}`,

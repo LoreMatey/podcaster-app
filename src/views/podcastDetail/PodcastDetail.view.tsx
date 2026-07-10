@@ -1,9 +1,12 @@
 import PodcastDetailsCard from '../../components/podcastDetailsCard/PodcastDetailsCard.component';
 import { useEffect, useState } from 'react';
+import type { EpisodesDetailResult } from '../../types';
 import { useParams } from 'react-router-dom';
 import { fetchPodcastDetail } from '../../services/podcastDetailService';
-import { mapPodcastDetail } from './podcastDetail.utils';
+import { mapEpisodesList, mapPodcastDetail } from './podcastDetail.utils';
 import type { PodcastDetailCardData } from './PodcastDetail.types';
+import EpisodesTable from '../../components/episodesTable/EpisodesTable.component';
+import styles from './PodcastDetail.module.css';
 
 const PodcastDetailView = () => {
   const { podcastId } = useParams();
@@ -11,6 +14,7 @@ const PodcastDetailView = () => {
   const [podcastDetails, setPodcastDetails] =
     useState<PodcastDetailCardData | null>(null);
   const [isLoading, setIsLoading] = useState(() => !!podcastId);
+  const [episodes, setEpisodes] = useState<EpisodesDetailResult[]>([]);
 
   useEffect(() => {
     if (!podcastId) return;
@@ -29,6 +33,7 @@ const PodcastDetailView = () => {
           return;
         }
         setPodcastDetails(mapPodcastDetail(detailResponse));
+        setEpisodes(mapEpisodesList(detailResponse));
       } catch (error) {
         console.error('Error fetching podcast detail:', error);
       } finally {
@@ -56,7 +61,10 @@ const PodcastDetailView = () => {
   }
 
   return (
-    <section aria-labelledby="podcast-section-title">
+    <section
+      aria-labelledby="podcast-section-title"
+      className={styles.podcastDetailContainer}
+    >
       <h2 id="podcast-section-title" className="sr-only">
         Podcast Details
       </h2>
@@ -66,6 +74,7 @@ const PodcastDetailView = () => {
         author={podcastDetails.author}
         description={podcastDetails.description}
       />
+      <EpisodesTable episodes={episodes} />
     </section>
   );
 };
