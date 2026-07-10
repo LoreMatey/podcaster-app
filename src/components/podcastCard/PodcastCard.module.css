@@ -3,15 +3,24 @@
   width: 100%;
   text-align: center;
   padding-top: 10px;
+  
 }
 
-.cardInnerContainer {
-    height: auto;
-    padding: 16px;
-    box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
-    background-color: #ffffff;
-    margin-top: 40px;
-    padding-top: 84px;
+.cardLink {
+  text-decoration: none; 
+  display: block;
+  background: #ffffff;
+  margin-top: 40px;
+  padding: 84px 16px 16px 16px;
+  box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
+  color: inherit;
+  cursor: pointer; 
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.cardLink:hover {
+  box-shadow: 0px 5px 18px rgb(7 53 93 / 39%);
+
 }
 
 .cardImage {
@@ -20,7 +29,7 @@
   width: 110px;  
   height: 110px;
   position: absolute;
-  top: 0;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
 }

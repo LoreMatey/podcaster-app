@@ -11,3 +11,17 @@ export type Podcast = {
   author: string;
   image: string;
 };
+
+export interface PodcastDetailResult {
+  artworkUrl100?: string;
+  artworkUrl600?: string;
+  collectionName?: string;
+  artistName?: string;
+  feedUrl?: string;
+  description?: string;
+}
+
+export interface PodcastDetailApiResponse {
+  resultCount: number;
+  results: PodcastDetailResult[];
+}

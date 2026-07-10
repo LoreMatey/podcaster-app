@@ -1,11 +1,6 @@
 import styles from './PodcastDetailsCard.module.css';
+import type { PodcastDetailsCardProps } from './PodcastDetailsCard.types';
 
-interface PodcastDetailsCardProps {
-  image: string;
-  title: string;
-  author: string;
-  description: string;
-}
 const PodcastDetailsCard = ({
   image,
   title,
@@ -24,7 +19,10 @@ const PodcastDetailsCard = ({
       <p className={styles.cardDetailAuthor}>by {author}</p>
       <hr className={styles.separator} />
       <h4 className={styles.cardDetailDescriptionTitle}>Description:</h4>
-      <p className={styles.cardDetailDescription}>{description}</p>
+      <div
+        className={styles.cardDetailDescription}
+        dangerouslySetInnerHTML={{ __html: description }}
+      />
     </aside>
   );
 };
