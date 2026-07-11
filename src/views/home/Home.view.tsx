@@ -1,9 +1,10 @@
 import PodcastsList from '../../components/podcastsList/PodcastsList.component';
 import { useEffect, useState } from 'react';
 import { fetchPodcasts } from '../../services/podcastService';
+import type { Podcast } from '../../types';
 
 const HomeView = () => {
-  const [podcasts, setPodcasts] = useState([]);
+  const [podcasts, setPodcasts] = useState<Podcast[]>([]);
 
   useEffect(() => {
     const getPodcasts = async () => {

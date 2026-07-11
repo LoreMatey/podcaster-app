@@ -8,6 +8,7 @@ const PodcastsList: React.FC<PodcastsListProps> = ({ podcasts }) => {
       {podcasts.map((podcast) => (
         <PodcastCard
           key={podcast.id}
+          id={podcast.id}
           title={podcast.title}
           author={podcast.author}
           imageUrl={podcast.image}

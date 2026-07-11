@@ -1,0 +1,17 @@
+.episodesCounterContainer {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #e6e6e6;
+  box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
+}
+
+.episodesCounterContent {
+  display: flex;
+  column-gap: 8px;
+}
+
+.episodesCounterTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000000;
+}
