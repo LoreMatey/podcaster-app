@@ -8,7 +8,7 @@ const PodcastDetailsCard = ({
   description,
 }: PodcastDetailsCardProps) => {
   return (
-    <aside className={styles.cardDetailContainer}>
+    <article className={styles.cardDetailContainer}>
       <img
         className={styles.cardDetailImage}
         src={image}
@@ -23,7 +23,7 @@ const PodcastDetailsCard = ({
         className={styles.cardDetailDescription}
         dangerouslySetInnerHTML={{ __html: description }}
       />
-    </aside>
+    </article>
   );
 };
 

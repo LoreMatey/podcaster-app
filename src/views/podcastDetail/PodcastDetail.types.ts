@@ -4,3 +4,7 @@ export interface PodcastDetailCardData {
   author: string;
   description: string;
 }
+
+export type PodcastDetailsViewData = PodcastDetailCardData & {
+  trackCount: number;
+};

@@ -4,15 +4,16 @@ import type { EpisodesDetailResult } from '../../types';
 import { useParams } from 'react-router-dom';
 import { fetchPodcastDetail } from '../../services/podcastDetailService';
 import { mapEpisodesList, mapPodcastDetail } from './podcastDetail.utils';
-import type { PodcastDetailCardData } from './PodcastDetail.types';
+import type { PodcastDetailsViewData } from './PodcastDetail.types';
 import EpisodesTable from '../../components/episodesTable/EpisodesTable.component';
 import styles from './PodcastDetail.module.css';
+import EpisodesCounter from '../../components/episodesCounter/EpisodesCounter.component';
 
 const PodcastDetailView = () => {
   const { podcastId } = useParams();
 
   const [podcastDetails, setPodcastDetails] =
-    useState<PodcastDetailCardData | null>(null);
+    useState<PodcastDetailsViewData | null>(null);
   const [isLoading, setIsLoading] = useState(() => !!podcastId);
   const [episodes, setEpisodes] = useState<EpisodesDetailResult[]>([]);
 
@@ -74,7 +75,10 @@ const PodcastDetailView = () => {
         author={podcastDetails.author}
         description={podcastDetails.description}
       />
-      <EpisodesTable episodes={episodes} />
+      <div>
+        <EpisodesCounter trackCount={podcastDetails.trackCount} />
+        <EpisodesTable episodes={episodes} />
+      </div>
     </section>
   );
 };

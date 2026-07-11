@@ -19,6 +19,7 @@ export interface PodcastDetailResult {
   artistName?: string;
   feedUrl?: string;
   description?: string;
+  trackCount: number;
 }
 
 export interface EpisodesDetailResult {

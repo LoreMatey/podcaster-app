@@ -17,7 +17,9 @@ const EpisodesTable = ({ episodes }: { episodes: EpisodesDetailResult[] }) => {
         <tbody>
           {episodes.map((episode) => (
             <tr key={episode.trackId}>
-              <td className={styles.titleCell}>{episode.trackName}</td>
+              <th scope="row" className={styles.titleCell}>
+                {episode.trackName}
+              </th>
               <td className={styles.textMuted}>
                 {formatDateToDDMMYY(episode.releaseDate)}
               </td>
