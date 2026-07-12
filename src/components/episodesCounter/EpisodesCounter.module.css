@@ -8,10 +8,11 @@
 .episodesCounterContent {
   display: flex;
   column-gap: 8px;
+  font-size: 1.125rem;
 }
 
 .episodesCounterTitle {
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: #000000;
 }
