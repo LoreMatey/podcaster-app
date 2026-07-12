@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import App from './App';
 import HomeView from './views/home/Home.view';
 import PodcastDetailView from './views/podcastDetail/PodcastDetail.view';
+import PodcastLayout from './layouts/Podcast.layout';
 
 export const router = createBrowserRouter([
   {
@@ -14,11 +15,17 @@ export const router = createBrowserRouter([
       },
       {
         path: '/podcast/:podcastId',
-        element: <PodcastDetailView />,
-      },
-      {
-        path: '/podcast/:podcastId/episode/:episodeId',
-        element: <div>Episode Detail View</div>,
+        element: <PodcastLayout sectionName="Podcast Details" />,
+        children: [
+          {
+            index: true,
+            element: <PodcastDetailView />,
+          },
+          {
+            path: '/podcast/:podcastId/episode/:episodeId',
+            element: <div>Episode Detail View</div>,
+          },
+        ],
       },
     ],
   },
