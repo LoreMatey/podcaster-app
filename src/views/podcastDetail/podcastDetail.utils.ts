@@ -7,6 +7,7 @@ export const mapPodcastDetail = (
   podcastDetailResponse: PodcastDetailApiResponse
 ) => {
   const podcastInfo = podcastDetailResponse.results[0];
+  const episodes = podcastDetailResponse.results.slice(1);
 
   if (!podcastInfo) {
     return null;
@@ -19,19 +20,11 @@ export const mapPodcastDetail = (
     author: podcastInfo.artistName || 'Unknown Author',
     description: podcastInfo.description || 'No description available.',
     trackCount: podcastInfo.trackCount || 0,
+    episodes: episodes.map((episode) => ({
+      trackId: episode.trackId || 0,
+      trackName: episode.trackName || 'Unknown Episode',
+      releaseDate: episode.releaseDate || 'Unknown Date',
+      trackTimeMillis: episode.trackTimeMillis || 0,
+    })),
   };
-};
-
-export const mapEpisodesList = (
-  podcastDetailResponse: PodcastDetailApiResponse
-) => {
-  const episodes = podcastDetailResponse.results.slice(1);
-  if (!episodes) return [];
-
-  return episodes.map((episode) => ({
-    trackId: episode.trackId || 0,
-    trackName: episode.trackName || 'Unknown Episode',
-    releaseDate: episode.releaseDate || 'Unknown Date',
-    trackTimeMillis: episode.trackTimeMillis || 0,
-  }));
 };
