@@ -1,5 +1,5 @@
 export interface EpisodeCardProps {
   trackName: string;
-  shortDescription?: string;
+  shortDescription: string;
   previewUrl: string;
 }

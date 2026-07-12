@@ -1,5 +1,5 @@
 export interface EpisodeDetailViewData {
   trackName: string;
-  shortDescription?: string;
+  shortDescription: string;
   previewUrl: string;
 }

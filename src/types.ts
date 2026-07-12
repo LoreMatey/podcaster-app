@@ -27,7 +27,7 @@ export interface EpisodesDetailResult {
   trackName: string;
   releaseDate: string;
   trackTimeMillis: number;
-  shortDescription?: string;
+  shortDescription: string;
   previewUrl: string;
 }
 

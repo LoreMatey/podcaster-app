@@ -9,7 +9,10 @@ const EpisodeCard = ({
   return (
     <div className={styles.episodeCardContainer}>
       <h4 className={styles.episodeCardTitle}>{trackName}</h4>
-      <p className={styles.episodeCardDescription}>{shortDescription}</p>
+      <p
+        className={styles.episodeCardDescription}
+        dangerouslySetInnerHTML={{ __html: shortDescription }}
+      ></p>
       <audio controls src={previewUrl}>
         Your browser does not support the audio element.
       </audio>
