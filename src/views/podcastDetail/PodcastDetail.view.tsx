@@ -1,9 +1,7 @@
 import PodcastDetailsCard from '../../components/podcastDetailsCard/PodcastDetailsCard.component';
 import { useEffect, useState } from 'react';
-import type { EpisodesDetailResult } from '../../types';
 import { useParams } from 'react-router-dom';
 import { fetchPodcastDetail } from '../../services/podcastDetailService';
-import { mapEpisodesList, mapPodcastDetail } from './podcastDetail.utils';
 import type { PodcastDetailsViewData } from './PodcastDetail.types';
 import EpisodesTable from '../../components/episodesTable/EpisodesTable.component';
 import styles from './PodcastDetail.module.css';
@@ -15,7 +13,6 @@ const PodcastDetailView = () => {
   const [podcastDetails, setPodcastDetails] =
     useState<PodcastDetailsViewData | null>(null);
   const [isLoading, setIsLoading] = useState(() => !!podcastId);
-  const [episodes, setEpisodes] = useState<EpisodesDetailResult[]>([]);
 
   useEffect(() => {
     if (!podcastId) return;
@@ -33,8 +30,7 @@ const PodcastDetailView = () => {
           setPodcastDetails(null);
           return;
         }
-        setPodcastDetails(mapPodcastDetail(detailResponse));
-        setEpisodes(mapEpisodesList(detailResponse));
+        setPodcastDetails(detailResponse);
       } catch (error) {
         console.error('Error fetching podcast detail:', error);
       } finally {
@@ -77,7 +73,7 @@ const PodcastDetailView = () => {
       />
       <div>
         <EpisodesCounter trackCount={podcastDetails.trackCount} />
-        <EpisodesTable episodes={episodes} />
+        <EpisodesTable episodes={podcastDetails.episodes} />
       </div>
     </section>
   );

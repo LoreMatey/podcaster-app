@@ -1,5 +1,5 @@
 import type { PodcastApi } from '../types';
-import CacheService from './cacheService';
+import CacheService from '../utils/cacheService';
 
 const APPLE_TOP_PODCASTS_URL =
   'https://itunes.apple.com/us/rss/toppodcasts/limit=100/genre=1310/json';

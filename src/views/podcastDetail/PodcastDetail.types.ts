@@ -1,3 +1,5 @@
+import type { EpisodesDetailResult } from '../../types';
+
 export interface PodcastDetailCardData {
   image: string;
   title: string;
@@ -7,4 +9,5 @@ export interface PodcastDetailCardData {
 
 export type PodcastDetailsViewData = PodcastDetailCardData & {
   trackCount: number;
+  episodes: EpisodesDetailResult[];
 };

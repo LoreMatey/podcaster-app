@@ -12,7 +12,7 @@ export type Podcast = {
   image: string;
 };
 
-export interface PodcastDetailResult {
+export interface PodcastCollectionResult {
   artworkUrl100?: string;
   artworkUrl600?: string;
   collectionName?: string;
@@ -29,12 +29,8 @@ export interface EpisodesDetailResult {
   trackTimeMillis: number;
 }
 
-export interface PodcastLookupResult extends PodcastDetailResult {
-  trackId?: number;
-  trackName?: string;
-  releaseDate?: string;
-  trackTimeMillis?: number;
-}
+export type PodcastLookupResult = PodcastCollectionResult &
+  Partial<EpisodesDetailResult>;
 
 export interface PodcastDetailApiResponse {
   resultCount: number;

@@ -1,9 +1,7 @@
-import type { Podcast } from '../types';
-
 class CacheService {
   private static readonly ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
 
-  public setEntry(key: string, data: Podcast[]): void {
+  public setEntry<T>(key: string, data: T): void {
     const cacheEntry = {
       data,
       timestamp: Date.now(),
@@ -11,7 +9,7 @@ class CacheService {
     localStorage.setItem(key, JSON.stringify(cacheEntry));
   }
 
-  public getEntry(key: string): Podcast[] | null {
+  public getEntry<T>(key: string): T | null {
     const cachedEntry = localStorage.getItem(key);
     if (!cachedEntry) {
       return null;
