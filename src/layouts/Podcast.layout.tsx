@@ -3,13 +3,14 @@ import { useEffect, useState } from 'react';
 import { fetchPodcastDetail } from '../services/podcastDetailService';
 import styles from './Podcast.module.css';
 import PodcastDetailsCard from '../components/podcastDetailsCard/PodcastDetailsCard.component';
-import type { PodcastDetailsViewData } from '../views/podcastDetail/PodcastDetail.types';
+import type { PodcastFullData, PodcastLayoutContext } from './Podcast.types';
 
 const PodcastLayout = ({ sectionName }: { sectionName: string }) => {
   const { podcastId } = useParams<{ podcastId: string }>();
   const [isLoading, setIsLoading] = useState(() => !!podcastId);
-  const [podcastDetails, setPodcastDetails] =
-    useState<PodcastDetailsViewData | null>(null);
+  const [podcastDetails, setPodcastDetails] = useState<PodcastFullData | null>(
+    null
+  );
 
   useEffect(() => {
     if (!podcastId) return;
@@ -54,6 +55,8 @@ const PodcastLayout = ({ sectionName }: { sectionName: string }) => {
     return <p>Podcast details are not available.</p>;
   }
 
+  const contextValue: PodcastLayoutContext = { podcastDetails };
+
   return (
     <section
       aria-labelledby="podcast-section-title"
@@ -69,7 +72,7 @@ const PodcastLayout = ({ sectionName }: { sectionName: string }) => {
         description={podcastDetails.description}
       />
       <div className={styles.podcastContentSlot}>
-        <Outlet context={{ podcastDetails }} />
+        <Outlet context={contextValue} />
       </div>
     </section>
   );

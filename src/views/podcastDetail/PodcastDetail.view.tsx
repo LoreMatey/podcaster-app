@@ -1,14 +1,11 @@
 import { useOutletContext, useParams } from 'react-router-dom';
-import type { PodcastDetailsViewData } from './PodcastDetail.types';
 import EpisodesTable from '../../components/episodesTable/EpisodesTable.component';
 import EpisodesCounter from '../../components/episodesCounter/EpisodesCounter.component';
+import type { PodcastLayoutContext } from '../../layouts/Podcast.types';
 
 const PodcastDetailView = () => {
   const { podcastId } = useParams();
-
-  const { podcastDetails } = useOutletContext<{
-    podcastDetails: PodcastDetailsViewData;
-  }>();
+  const { podcastDetails } = useOutletContext<PodcastLayoutContext>();
 
   if (!podcastId) {
     return (

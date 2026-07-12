@@ -3,6 +3,7 @@ import App from './App';
 import HomeView from './views/home/Home.view';
 import PodcastDetailView from './views/podcastDetail/PodcastDetail.view';
 import PodcastLayout from './layouts/Podcast.layout';
+import EpisodeDetailView from './views/episodeDetail/EpisodeDetail.view';
 
 export const router = createBrowserRouter([
   {
@@ -23,7 +24,7 @@ export const router = createBrowserRouter([
           },
           {
             path: '/podcast/:podcastId/episode/:episodeId',
-            element: <div>Episode Detail View</div>,
+            element: <EpisodeDetailView />,
           },
         ],
       },

@@ -25,6 +25,8 @@ export const mapPodcastDetail = (
       trackName: episode.trackName || 'Unknown Episode',
       releaseDate: episode.releaseDate || 'Unknown Date',
       trackTimeMillis: episode.trackTimeMillis || 0,
+      shortDescription: episode.shortDescription || 'No description available.',
+      previewUrl: episode.previewUrl || '',
     })),
   };
 };
