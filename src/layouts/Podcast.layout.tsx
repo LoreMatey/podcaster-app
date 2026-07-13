@@ -66,6 +66,7 @@ const PodcastLayout = ({ sectionName }: { sectionName: string }) => {
         {sectionName}
       </h2>
       <PodcastDetailsCard
+        podcastId={podcastId}
         image={podcastDetails.image}
         title={podcastDetails.title}
         author={podcastDetails.author}
