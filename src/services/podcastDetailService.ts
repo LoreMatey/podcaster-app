@@ -14,8 +14,6 @@ const fetchDescriptionFromFeed = async (feedUrl: string): Promise<string> => {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
 
-    console.log('XML del feed RSS parseado:', xmlDoc);
-
     if (xmlDoc.querySelector('parsererror')) {
       console.error('Error parseando el XML del feed RSS');
       return 'No description available.';
