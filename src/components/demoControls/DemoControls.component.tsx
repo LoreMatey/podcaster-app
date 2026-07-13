@@ -12,7 +12,7 @@ const DemoControls = () => {
         onClick={toggleDelay}
         className={isDelayEnabled ? styles.btnActive : styles.btnInactive}
       >
-        {isDelayEnabled ? '🐢 Retraso Activo (900ms)' : '⚡ Red Normal'}
+        {isDelayEnabled ? '🐢 Delay Active (900ms)' : '⚡ No delay active'}
       </button>
     </div>
   );

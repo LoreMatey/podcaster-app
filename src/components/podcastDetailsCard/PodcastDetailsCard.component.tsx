@@ -17,17 +17,13 @@ const PodcastDetailsCard = ({
         <img
           className={styles.cardDetailImage}
           src={image}
-          alt={`Portada del podcast ${title}`}
+          alt={`Podcast cover art for: ${title}`}
         />
       </Link>
       <hr className={styles.separator} />
       <Link to={podcastDetailPath} className={styles.cardDetailLink}>
-        <h3 className={styles.cardDetailTitle}>
-          {title}
-        </h3>
-        <p className={styles.cardDetailAuthor}>
-          by {author}
-        </p>
+        <h3 className={styles.cardDetailTitle}>{title}</h3>
+        <p className={styles.cardDetailAuthor}>by {author}</p>
       </Link>
       <hr className={styles.separator} />
       <h4 className={styles.cardDetailDescriptionTitle}>Description:</h4>

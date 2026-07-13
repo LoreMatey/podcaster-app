@@ -5,7 +5,7 @@ type PodcastCounterProps = {
 };
 
 const PodcastCounter = ({ count }: PodcastCounterProps) => {
-  return <p className={styles.counter}>{count}</p>;
+  return <output className={styles.counter}>{count}</output>;
 };
 
 export default PodcastCounter;

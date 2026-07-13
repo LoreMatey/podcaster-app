@@ -9,7 +9,7 @@ const PodcastDetailView = () => {
 
   if (!podcastId) {
     return (
-      <section aria-label="Episodes List">
+      <section aria-label="Podcast details error">
         <p>Impossible to display podcast details.</p>
         <p>No podcast ID provided.</p>
       </section>
@@ -17,7 +17,7 @@ const PodcastDetailView = () => {
   }
 
   return (
-    <section aria-label="Episodes List">
+    <section aria-labelledby="episodes-count-title">
       <EpisodesCounter trackCount={podcastDetails.trackCount} />
       <EpisodesTable episodes={podcastDetails.episodes} podcastId={podcastId} />
     </section>

@@ -38,7 +38,10 @@ const HomeView = () => {
   };
 
   return (
-    <section>
+    <section aria-labelledby="home-section-title">
+      <h2 id="home-section-title" className="sr-only">
+        Home: podcasts list view
+      </h2>
       <SearchBar onSearch={handleSearch} podcastCount={podcasts.length} />
       <PodcastsList podcasts={podcasts} />
     </section>

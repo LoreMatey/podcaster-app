@@ -13,7 +13,14 @@ const Header = () => {
         </Link>
       </h1>
 
-      {isNavigating && <span className={styles.navigationLoader}>🎶</span>}
+      {isNavigating && (
+        <div role="status" aria-atomic="true" aria-live="polite">
+          <span aria-hidden="true" className={styles.navigationLoader}>
+            🎶
+          </span>
+          <span className="sr-only">Loading page...</span>
+        </div>
+      )}
     </header>
   );
 };
