@@ -1,19 +1,18 @@
 import PodcastsList from '../../components/podcastsList/PodcastsList.component';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchPodcasts } from '../../services/podcastService';
 import type { Podcast } from '../../types';
 import SearchBar from '../../components/searchBar/SearchBar.component';
 
 const HomeView = () => {
   const [allPodcasts, setAllPodcasts] = useState<Podcast[]>([]);
-  const [podcasts, setPodcasts] = useState<Podcast[]>([]);
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     const getPodcasts = async () => {
       try {
         const fetchedPodcasts = await fetchPodcasts();
         setAllPodcasts(fetchedPodcasts);
-        setPodcasts(fetchedPodcasts);
       } catch (error) {
         console.error('Error fetching podcasts:', error);
       }
@@ -21,21 +20,22 @@ const HomeView = () => {
     getPodcasts();
   }, []);
 
-  const handleSearch = (value: string) => {
-    const normalizedSearch = value.trim().toLowerCase();
+  const handleSearch = useCallback((value: string) => {
+    setSearchTerm(value);
+  }, []);
+
+  const podcasts = useMemo(() => {
+    const normalizedSearch = searchTerm.trim().toLowerCase();
     if (!normalizedSearch) {
-      setPodcasts(allPodcasts);
-      return;
+      return allPodcasts;
     }
 
-    const filteredPodcasts = allPodcasts.filter(
+    return allPodcasts.filter(
       (podcast) =>
         podcast.title.toLowerCase().includes(normalizedSearch) ||
         podcast.author.toLowerCase().includes(normalizedSearch)
     );
-
-    setPodcasts(filteredPodcasts);
-  };
+  }, [allPodcasts, searchTerm]);
 
   return (
     <section aria-labelledby="home-section-title">

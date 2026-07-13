@@ -13,6 +13,9 @@ export const fetchPodcasts = async () => {
   }
   try {
     const response = await fetch(APPLE_TOP_PODCASTS_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
     const data = await response.json();
     const podcastsArray = data.feed.entry;
     const mappedPodcasts = podcastsArray.map((podcast: PodcastApi) => ({
@@ -21,9 +24,12 @@ export const fetchPodcasts = async () => {
       author: podcast['im:artist'].label,
       image: podcast['im:image'][2].label,
     }));
-    CacheService.setEntry(PODCASTS_CACHE_KEY, mappedPodcasts);
+    if (mappedPodcasts.length > 0) {
+      CacheService.setEntry(PODCASTS_CACHE_KEY, mappedPodcasts);
+    }
     return mappedPodcasts;
   } catch (error) {
     console.error('Error fetching podcasts:', error);
+    return [];
   }
 };
