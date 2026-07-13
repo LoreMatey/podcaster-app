@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import PodcastCounter from '../podcastsCounter/PodcastCounter.component';
+import styles from './SearchBar.module.css';
 
 type SearchBarProps = {
   onSearch?: (searchTerm: string) => void;
+  podcastCount?: number;
 };
 
-const SearchBar = ({ onSearch }: SearchBarProps) => {
+const SearchBar = ({ onSearch, podcastCount }: SearchBarProps) => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -22,13 +25,17 @@ const SearchBar = ({ onSearch }: SearchBarProps) => {
   }, [searchTerm, onSearch]);
 
   return (
-    <div className="search-bar">
-      <input
-        type="text"
-        placeholder="Search podcasts..."
-        value={searchTerm}
-        onChange={handleInputChange}
-      />
+    <div className={styles.searchBar}>
+      <div className={styles.searchControls}>
+        <PodcastCounter count={podcastCount ?? 0} />
+        <input
+          className={styles.searchInput}
+          type="text"
+          placeholder="Filter podcasts..."
+          value={searchTerm}
+          onChange={handleInputChange}
+        />
+      </div>
     </div>
   );
 };

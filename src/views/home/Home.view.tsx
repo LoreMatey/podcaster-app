@@ -39,7 +39,7 @@ const HomeView = () => {
 
   return (
     <section>
-      <SearchBar onSearch={handleSearch} />
+      <SearchBar onSearch={handleSearch} podcastCount={podcasts.length} />
       <PodcastsList podcasts={podcasts} />
     </section>
   );
