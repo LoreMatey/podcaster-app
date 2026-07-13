@@ -1,5 +1,5 @@
 import styles from './Header.module.css';
-import { useNavigation } from 'react-router-dom';
+import { Link, useNavigation } from 'react-router-dom';
 
 const Header = () => {
   const navigation = useNavigation();
@@ -7,7 +7,11 @@ const Header = () => {
 
   return (
     <header className={styles.headerContainer}>
-      <h1 className={styles.headerTitle}>Podcaster</h1>
+      <h1>
+        <Link to="/" className={styles.headerTitle}>
+          Podcaster
+        </Link>
+      </h1>
 
       {isNavigating && <span className={styles.navigationLoader}>🎶</span>}
     </header>
