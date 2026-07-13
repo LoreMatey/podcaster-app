@@ -1,20 +1,19 @@
 .episodeCardContainer {
-        
-    border: 1px solid #e6e6e6;
-    box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
-    padding: 20px 14px;
+  border: 1px solid #e6e6e6;
+  box-shadow: 1px 4px 10px rgb(0 0 0 / 24%);
+  padding: 20px 14px;
 }
 
 .episodeCardTitle {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: #000000;
-    margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8px;
 }
 
 .episodeCardDescription {
-    font-size: .875rem;
-    color: #333333;
-    margin-bottom: 20px;
-    white-space: pre-line;
+  font-size: 0.875rem;
+  color: #333333;
+  margin-bottom: 20px;
+  white-space: pre-line;
 }
