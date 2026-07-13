@@ -29,6 +29,7 @@ const SearchBar = ({ onSearch, podcastCount }: SearchBarProps) => {
       <div className={styles.searchControls}>
         <PodcastCounter count={podcastCount ?? 0} />
         <input
+          id="searchInput"
           className={styles.searchInput}
           type="text"
           placeholder="Filter podcasts..."
