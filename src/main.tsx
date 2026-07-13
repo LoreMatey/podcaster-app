@@ -3,9 +3,12 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import { router } from './router.tsx';
 import { RouterProvider } from 'react-router-dom';
+import { DemoProvider } from './context/DemoProvider.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <DemoProvider>
+      <RouterProvider router={router} />
+    </DemoProvider>
   </StrictMode>
 );

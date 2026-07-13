@@ -14,11 +14,14 @@ const EpisodesTable = ({
   return (
     <div className={styles.tableContainer}>
       <table className={styles.table}>
+        <caption className="sr-only">
+          List of podcast episodes with titles, release dates, and durations
+        </caption>
         <thead>
           <tr>
-            <th>Title</th>
-            <th>Date</th>
-            <th>Duration</th>
+            <th scope="col">Title</th>
+            <th scope="col">Date</th>
+            <th scope="col">Duration</th>
           </tr>
         </thead>
         <tbody>

@@ -6,14 +6,17 @@ const EpisodeCard = ({
   shortDescription,
   previewUrl,
 }: EpisodeCardProps) => {
+  const titleId = `episode-title-${trackName.replace(/\s+/g, '-').toLowerCase()}`;
   return (
     <div className={styles.episodeCardContainer}>
-      <h4 className={styles.episodeCardTitle}>{trackName}</h4>
+      <h3 id={titleId} className={styles.episodeCardTitle}>
+        {trackName}
+      </h3>
       <p
         className={styles.episodeCardDescription}
         dangerouslySetInnerHTML={{ __html: shortDescription }}
       ></p>
-      <audio controls src={previewUrl}>
+      <audio controls src={previewUrl} aria-labelledby={titleId}>
         Your browser does not support the audio element.
       </audio>
     </div>

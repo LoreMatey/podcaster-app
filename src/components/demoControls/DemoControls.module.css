@@ -1,0 +1,63 @@
+.demoContainer {
+  position: fixed;
+  bottom: 24px;
+  left: max(20px, calc((100vw - 1200px) / 2 + 20px));
+  z-index: 9999;
+  background-color: #15566d; /* Tu azul oscuro base */
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.2),
+    0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  display: flex;
+  align-items: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease; 
+}
+
+.demoContainer.has-active-button {
+  background-color: #6d2331; 
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.demoContainer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+}
+
+.demoContainer button {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnInactive {
+  background-color: #257a99;
+  color: #ffffff;
+}
+
+.btnInactive:hover {
+  background-color: #3192b5; 
+  color: #ffffff;
+}
+
+.btnActive {
+  background-color: #bc3f3f; 
+  color: #ffffff;
+}
+
+.btnActive:hover {
+  background-color: #e86363; 
+  color: #ffffff;
+}

@@ -26,9 +26,11 @@ const SearchBar = ({ onSearch, podcastCount }: SearchBarProps) => {
 
   return (
     <div className={styles.searchBar}>
-      <div className={styles.searchControls}>
+      <div aria-live="polite" className={styles.searchControls}>
         <PodcastCounter count={podcastCount ?? 0} />
         <input
+          id="searchInput"
+          aria-label="Filter podcasts by name or author"
           className={styles.searchInput}
           type="text"
           placeholder="Filter podcasts..."
