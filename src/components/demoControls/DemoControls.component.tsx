@@ -5,7 +5,9 @@ const DemoControls = () => {
   const { isDelayEnabled, toggleDelay } = useDemo();
 
   return (
-    <div className={styles.demoContainer}>
+    <div
+      className={`${styles.demoContainer}${isDelayEnabled ? ` ${styles['has-active-button']}` : ''}`}
+    >
       <button
         onClick={toggleDelay}
         className={isDelayEnabled ? styles.btnActive : styles.btnInactive}
