@@ -2,9 +2,32 @@
   padding: 20px 0 10px;
   border-bottom: 1px solid #e5e4e7;
   margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .headerTitle {
   color: #257a99;
   font-size: 1.5rem;
+}
+
+.navigationLoader {
+  display: inline-block;
+  width: 46px;
+  height: 46px;
+  background-color: #c2edfc;
+  font-size: 1.5rem;
+  padding: 8px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.5rem;
+  transform-origin: center;
+  animation: emojiSwing 0.7s ease-in-out infinite;
+}
+
+@keyframes emojiSwing {
+  0% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+  100% { transform: rotate(-18deg); }
 }
