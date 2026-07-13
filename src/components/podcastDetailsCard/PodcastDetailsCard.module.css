@@ -17,6 +17,16 @@
     display: block;
     margin: 0 auto;
     border-radius: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.imageLink {
+    display: block;
+}
+
+.imageLink:hover .cardDetailImage {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:  0 4px 10px rgba(0, 0, 0, 0.33);
 }
 
 .separator {
@@ -35,6 +45,16 @@
     font-size: 0.875rem;
     font-style: italic;
 }
+
+.cardDetailLink {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cardDetailLink:hover {
+    text-decoration: underline;
+}
+
 .cardDetailDescriptionTitle {
     font-weight: 600;
     font-size: 0.875rem;

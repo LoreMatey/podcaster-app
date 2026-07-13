@@ -1,9 +1,16 @@
+import { Link } from 'react-router-dom';
 import type { EpisodesDetailResult } from '../../types';
 import { formatDateToDDMMYY } from '../../utils/date.utils';
 import { formatMillisecondsToMinutesSeconds } from '../../utils/time.utils';
 import styles from './EpisodesTable.module.css';
 
-const EpisodesTable = ({ episodes }: { episodes: EpisodesDetailResult[] }) => {
+const EpisodesTable = ({
+  episodes,
+  podcastId,
+}: {
+  episodes: EpisodesDetailResult[];
+  podcastId: string;
+}) => {
   return (
     <div className={styles.tableContainer}>
       <table className={styles.table}>
@@ -18,7 +25,12 @@ const EpisodesTable = ({ episodes }: { episodes: EpisodesDetailResult[] }) => {
           {episodes.map((episode) => (
             <tr key={episode.trackId}>
               <th scope="row" className={styles.titleCell}>
-                {episode.trackName}
+                <Link
+                  to={`/podcast/${podcastId}/episode/${episode.trackId}`}
+                  className={styles.titleLink}
+                >
+                  {episode.trackName}
+                </Link>
               </th>
               <td className={styles.textMuted}>
                 {formatDateToDDMMYY(episode.releaseDate)}

@@ -27,6 +27,8 @@ export interface EpisodesDetailResult {
   trackName: string;
   releaseDate: string;
   trackTimeMillis: number;
+  shortDescription: string;
+  previewUrl: string;
 }
 
 export type PodcastLookupResult = PodcastCollectionResult &
