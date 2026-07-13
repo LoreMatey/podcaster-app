@@ -1,5 +1,5 @@
 import { Outlet, useParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fetchPodcastDetail } from '../services/podcastDetailService';
 import styles from './Podcast.module.css';
 import PodcastDetailsCard from '../components/podcastDetailsCard/PodcastDetailsCard.component';
@@ -10,6 +10,10 @@ const PodcastLayout = ({ sectionName }: { sectionName: string }) => {
   const [isLoading, setIsLoading] = useState(() => !!podcastId);
   const [podcastDetails, setPodcastDetails] = useState<PodcastFullData | null>(
     null
+  );
+  const contextValue = useMemo<PodcastLayoutContext | null>(
+    () => (podcastDetails ? { podcastDetails } : null),
+    [podcastDetails]
   );
 
   useEffect(() => {
@@ -54,8 +58,6 @@ const PodcastLayout = ({ sectionName }: { sectionName: string }) => {
   if (!podcastDetails) {
     return <p>Podcast details are not available.</p>;
   }
-
-  const contextValue: PodcastLayoutContext = { podcastDetails };
 
   return (
     <section
