@@ -1,6 +1,6 @@
 import PodcastsList from '../../components/podcastsList/PodcastsList.component';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchPodcasts } from '../../services/podcastService';
+import { fetchPodcasts } from '../../services/podcast.service';
 import type { Podcast } from '../../types';
 import SearchBar from '../../components/searchBar/SearchBar.component';
 

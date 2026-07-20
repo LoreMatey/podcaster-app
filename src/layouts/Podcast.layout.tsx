@@ -1,6 +1,6 @@
 import { Outlet, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { fetchPodcastDetail } from '../services/podcastDetailService';
+import { fetchPodcastDetail } from '../services/podcastDetail.service';
 import styles from './Podcast.module.css';
 import PodcastDetailsCard from '../components/podcastDetailsCard/PodcastDetailsCard.component';
 import type { PodcastFullData, PodcastLayoutContext } from './Podcast.types';
