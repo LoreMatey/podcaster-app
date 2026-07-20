@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { demoSettingsStore } from '../utils/delay.utils';
-import { DemoContext } from './DemoContext';
+import { DemoContext } from './Demo.context';
 
 export const DemoProvider = ({ children }: { children: ReactNode }) => {
   const [isDelayEnabled, setIsDelayEnabled] = useState(

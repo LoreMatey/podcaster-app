@@ -1,8 +1,5 @@
 import styles from './PodcastCounter.module.css';
-
-type PodcastCounterProps = {
-  count: number;
-};
+import type { PodcastCounterProps } from './PodcastCounter.types';
 
 const PodcastCounter = ({ count }: PodcastCounterProps) => {
   return <output className={styles.counter}>{count}</output>;

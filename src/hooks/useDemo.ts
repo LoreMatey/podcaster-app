@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { DemoContext } from '../context/DemoContext';
+import { DemoContext } from '../context/Demo.context';
 
 export const useDemo = () => {
   const context = useContext(DemoContext);

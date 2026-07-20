@@ -1,4 +1,4 @@
-class CacheService {
+class CacheStorage {
   private static readonly ONE_DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
 
   public setEntry<T>(key: string, data: T): void {
@@ -18,7 +18,7 @@ class CacheService {
     try {
       const { data, timestamp } = JSON.parse(cachedEntry);
       const isExpired =
-        Date.now() - timestamp > CacheService.ONE_DAY_IN_MILLISECONDS;
+        Date.now() - timestamp > CacheStorage.ONE_DAY_IN_MILLISECONDS;
       if (isExpired) {
         localStorage.removeItem(key);
         return null;
@@ -30,4 +30,5 @@ class CacheService {
     }
   }
 }
-export default new CacheService();
+
+export default new CacheStorage();

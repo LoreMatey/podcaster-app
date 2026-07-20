@@ -1,11 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PodcastCounter from '../podcastsCounter/PodcastCounter.component';
 import styles from './SearchBar.module.css';
-
-type SearchBarProps = {
-  onSearch?: (searchTerm: string) => void;
-  podcastCount?: number;
-};
+import type { SearchBarProps } from './SearchBar.types';
 
 const SearchBar = ({ onSearch, podcastCount }: SearchBarProps) => {
   const [searchTerm, setSearchTerm] = useState('');

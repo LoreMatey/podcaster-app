@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import { router } from './router.tsx';
 import { RouterProvider } from 'react-router-dom';
-import { DemoProvider } from './context/DemoProvider.tsx';
+import { DemoProvider } from './context/Demo.provider.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

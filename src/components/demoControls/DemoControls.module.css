@@ -3,7 +3,7 @@
   bottom: 24px;
   left: max(20px, calc((100vw - 1200px) / 2 + 20px));
   z-index: 9999;
-  background-color: #15566d; /* Tu azul oscuro base */
+  background-color: #15566d;
   padding: 4px;
   border-radius: 8px;
   box-shadow:
