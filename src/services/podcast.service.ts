@@ -1,12 +1,12 @@
 import type { PodcastApi } from '../types';
-import CacheService from '../utils/cacheService';
+import CacheStorage from '../storage/cache.storage';
 
 const APPLE_TOP_PODCASTS_URL =
   'https://itunes.apple.com/us/rss/toppodcasts/limit=100/genre=1310/json';
 const PODCASTS_CACHE_KEY = 'podcasts';
 
 export const fetchPodcasts = async () => {
-  const cachedPodcasts = CacheService.getEntry(PODCASTS_CACHE_KEY);
+  const cachedPodcasts = CacheStorage.getEntry(PODCASTS_CACHE_KEY);
   if (cachedPodcasts) {
     console.log('Returning cached podcasts');
     return cachedPodcasts;
@@ -25,7 +25,7 @@ export const fetchPodcasts = async () => {
       image: podcast['im:image'][2].label,
     }));
     if (mappedPodcasts.length > 0) {
-      CacheService.setEntry(PODCASTS_CACHE_KEY, mappedPodcasts);
+      CacheStorage.setEntry(PODCASTS_CACHE_KEY, mappedPodcasts);
     }
     return mappedPodcasts;
   } catch (error) {

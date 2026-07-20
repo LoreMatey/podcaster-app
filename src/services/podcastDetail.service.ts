@@ -1,4 +1,4 @@
-import CacheService from '../utils/cacheService';
+import CacheStorage from '../storage/cache.storage';
 import { mapPodcastDetail } from '../views/podcastDetail/podcastDetail.utils';
 import type { PodcastDetailsViewData } from '../views/podcastDetail/PodcastDetail.types';
 
@@ -51,7 +51,7 @@ export const fetchPodcastDetail = async (
   const PODCAST_DETAIL_URL = `https://itunes.apple.com/lookup?id=${podcastId}&media=podcast&entity=podcastEpisode&limit=20`;
   const PODCAST_DETAIL_CACHE_KEY = `podcastDetail_${podcastId}`;
 
-  const cachedDetail = CacheService.getEntry<PodcastDetailsViewData>(
+  const cachedDetail = CacheStorage.getEntry<PodcastDetailsViewData>(
     PODCAST_DETAIL_CACHE_KEY
   );
   if (cachedDetail) return cachedDetail;
@@ -80,7 +80,7 @@ export const fetchPodcastDetail = async (
     const cleanDescription = await descriptionPromise;
     mappedDetail.description = cleanDescription;
 
-    CacheService.setEntry(PODCAST_DETAIL_CACHE_KEY, mappedDetail);
+    CacheStorage.setEntry(PODCAST_DETAIL_CACHE_KEY, mappedDetail);
     return mappedDetail;
   } catch (error) {
     console.error('Error fetching podcast detail:', error);
