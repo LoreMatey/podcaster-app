@@ -130,16 +130,18 @@ Para obtener la descripción completa del feed RSS y evitar limitaciones CORS se
 
 ## Estructura principal
 
-- `src/views`: vistas de cada ruta.
-- `src/layouts`: layout compartido para detalle de podcast/episodio.
 - `src/components`: componentes de UI reutilizables.
-- `src/services`: llamadas a APIs externas.
-- `src/utils`: utilidades (formateo de fechas, tiempos, etc.).
-- `src/storage`: caché.
 - `src/context`: contextos con su provider.
+- `src/hooks`: hooks de uso global en la aplicación.
+- `src/layouts`: layout compartido para detalle de podcast/episodio.
+- `src/services`: llamadas a APIs externas.
+- `src/storage`: Gestión de caché en almacenamiento local.
+- `src/utils`: utilidades (formateo de fechas, tiempos, etc.).
+- `src/views`: vistas de cada ruta.
 
 ## Notas
 
 - La aplicación está orientada a revisión en Chrome de escritorio, según la especificación de la prueba.
 - En modo development se muestra un control de demo en la UI (botón) para activar un delay simulado en la navegación entre rutas.
 - Este delay permite comprobar visualmente, de forma consistente, el requisito del indicador de estado de navegación en la esquina superior derecha durante las transiciones.
+- Se ha sustituido el proxy propuesto para la prueba (`api.allorigins.win`) por `corsproxy.io`, ya que el primero producía timeouts frecuentes e impedía obtener resultados para mostrar en la aplicación.
