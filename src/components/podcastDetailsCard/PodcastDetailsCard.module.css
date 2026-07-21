@@ -63,8 +63,40 @@
 
 .cardDetailDescription {
     font-size: 0.875rem;
+    line-height: 1.5;
     font-style: italic;
     hyphens: auto;
     overflow-wrap: break-word; 
     word-break: break-word;
+}
+
+.cardDetailDescriptionCollapsed {
+    max-height: 8.4rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.cardDetailDescriptionCollapsed::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2rem;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0%), #ffffff 85%);
+}
+
+.descriptionToggleButton {
+    margin-top: 8px;
+    border: none;
+    background: none;
+    color: #257a99;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+}
+
+.descriptionToggleButton:hover {
+    text-decoration: underline;
 }
