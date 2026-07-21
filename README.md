@@ -134,7 +134,9 @@ Para obtener la descripción completa del feed RSS y evitar limitaciones CORS se
 - `src/layouts`: layout compartido para detalle de podcast/episodio.
 - `src/components`: componentes de UI reutilizables.
 - `src/services`: llamadas a APIs externas.
-- `src/utils`: utilidades (caché, fechas, tiempos, etc.).
+- `src/utils`: utilidades (formateo de fechas, tiempos, etc.).
+- `src/storage`: caché.
+- `src/context`: contextos con su provider.
 
 ## Notas
 
